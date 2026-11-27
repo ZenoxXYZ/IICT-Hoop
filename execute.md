@@ -46,5 +46,8 @@ evidence rather than postponing checks until the end.
 The lost transition was reconstructed on 28 November 2026. Historical results
 from 27 November and new recovery checks are separated in review.md. No gameplay
 workstream is complete because a build or external framework sample passes.
-JDK 21 local execution, FXGL Linux CI, teammate validation, submission runtime,
+Final alignment uses Java release 25, FXGL 25 and transitive JavaFX 25.0.1.
+The JDK 25.0.3 build and official release-25 UI sample compilation, visible output
+and normal shutdown passed; these do not complete gameplay acceptance.
+FXGL 25 Linux CI, teammate validation, submission runtime,
 student design/contracts, review timing and any multiplayer fallback remain PENDING.

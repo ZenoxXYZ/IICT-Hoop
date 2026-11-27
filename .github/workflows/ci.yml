@@ -14,10 +14,10 @@ jobs:
         uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - name: Set up Temurin 21
+      - name: Set up Temurin 25
         uses: actions/setup-java@v6
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: '25'
       - name: Verify Maven project
         run: mvn -B clean verify

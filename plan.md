@@ -34,9 +34,9 @@ Students: complete and jointly review these sections before dependent work.
 
 | Question/decision | Student proposal | Reason/alternatives | Both students approve | Date |
 | --- | --- | --- | --- | --- |
-| Teammate compatibility with Java release 21 | TBD | TBD | PENDING | TBD |
-| Build technology transition | FXGL 21.1 with transitive JavaFX 21.0.1; release 21 retained | Requested stack replaces planned Swing/Java2D; see docs/FXGL-transition.md | Infrastructure requested; both-machine validation PENDING | Restored 28 November 2026 |
-| Local/CI JDK alignment | Prefer Temurin 21 | Local JDK 25.0.3 sample passed with warnings; official table lists Java 21-24 for FXGL 21.1; CI remains on 21 | Local JDK 21 and teammate checks PENDING | 28 November 2026 |
+| Teammate compatibility with Java release 25 | TBD | TBD | PENDING | TBD |
+| Final framework alignment | FXGL 25 with transitive JavaFX 25.0.1; compiler release 25 | Official stable release baseline matches installed JDK; Maven artifact checked before POM edit; replaces earlier FXGL 21.1 choice | Alignment requested; both-machine validation PENDING | 28 November 2026 |
+| Local/CI JDK alignment | Temurin 25 for local tools and CI | JDK 25.0.3 repository build and official release-25 sample passed; CI configured for 25 | Teammate, submission runtime and matching CI execution PENDING | 28 November 2026 |
 | Launch and packaging | Wait for student-authored entry point | External official sample uses javafx-maven-plugin 0.0.8; game launch configuration, modules and distribution choice remain open | PENDING | TBD |
 | All game design decisions | TBD | TBD | PENDING | TBD |
 
@@ -84,6 +84,9 @@ WS01-A, WS01-B, WS02, WS03 and WS04 may begin in parallel. Acceptance against
 actual interacting implementations comes later, as execute.md distinguishes.
 WS05 must pass with evidence before WS06 implementation begins.
 
-Open compatibility questions: JDK 21 on both machines, actual FXGL resolution in
+The earlier FXGL 21.1 / release-21 choice and verification are historical;
+review.md preserves those results separately from final Java 25 / FXGL 25 checks.
+Open compatibility questions: teammate JDK 25, actual FXGL 25 resolution in
 Linux CI, submission OS/runtime and packaging, and future Maven handling of
-upstream JavaFX metadata warnings. No separate JavaFX upgrade is selected here.
+upstream metadata warnings. Gluon Attach requests JavaFX graphics 20.0.2, but
+Maven selects 25.0.1 throughout; no explicit JavaFX overrides are added.

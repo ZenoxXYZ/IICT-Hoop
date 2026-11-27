@@ -1,4 +1,4 @@
-# FXGL transition: recovered configuration and handoff
+# FXGL transition: final Java 25 / FXGL 25 alignment
 
 Reconstructed 28 November 2026 (Asia/Dhaka) from the previous transition
 conversation. Workspace: `D:\JAVA GAME PROJECT\IICT-Hoop`; branch:
@@ -6,28 +6,33 @@ conversation. Workspace: `D:\JAVA GAME PROJECT\IICT-Hoop`; branch:
 WS00 was already merged; this task does not repeat repository initialization.
 No second repository copy or student gameplay code was created.
 
+Final alignment, later on 28 November: the recovered transition is committed as
+e63fc8d. This working tree retains the six pre-existing unstaged changes,
+including the requested release-25 compiler and Temurin-25 CI changes, and
+updates the framework to stable FXGL 25. The sections below describe the current
+configuration; earlier verification remains explicitly historical.
+
 ## Stack and compatibility decisions
 
 - Preserve `edu.sust.iict:iict-hoop:0.1.0-SNAPSHOT`, Maven structure, UTF-8,
-  Java compilation release 21, JUnit Jupiter 5.13.4, compiler plugin 3.14.1
-  and Surefire 3.5.4. The only POM addition is FXGL 21.1 in compile scope.
-- FXGL builds on JavaFX for UI and rendering. FXGL 21.1 supplies transitive
-  JavaFX 21.0.1 base, graphics, controls, fxml and media dependencies. The
-  recovery dependency tree selected one JavaFX version and Windows natives.
+  Java compilation release 25, JUnit Jupiter 5.13.4, compiler plugin 3.14.1
+  and Surefire 3.5.4. The framework dependency is FXGL 25 in compile scope.
+- FXGL builds on JavaFX for UI and rendering. FXGL 25 supplies transitive
+  JavaFX 25.0.1 base, graphics, controls, fxml and media dependencies. The
+  final alignment tree selects one JavaFX version and Windows natives.
   Generic and platform-classified artifacts are expected companions.
-- The [official FXGL table](https://github.com/AlmasB/FXGL/wiki) maps 21.1 to
-  Java 21-24. Prefer Temurin 21 to match CI. A limited successful sample on
-  JDK 25 does not establish comprehensive JDK 25 compatibility.
-- The [21.1 release](https://github.com/AlmasB/FXGL/releases/tag/21.1) and
-  [versioned README](https://github.com/AlmasB/FXGL/blob/21.1/README.md) identify
-  the release and its Maven coordinates and Windows/Linux support. Maven Central
-  publishes the [FXGL POM](https://repo.maven.apache.org/maven2/com/github/almasb/fxgl/21.1/fxgl-21.1.pom)
-  and [parent POM](https://repo.maven.apache.org/maven2/com/github/almasb/fxgl-framework/21.1/fxgl-framework-21.1.pom).
-  The resolved tree also includes Kotlin 1.8.10, Gluon Attach 4.0.17 and
-  Jackson 2.14.2; no additional direct dependencies were introduced.
+- The [official stable FXGL 25 release](https://github.com/AlmasB/FXGL/releases/tag/25)
+  sets Java 25 and JavaFX 25.0.1 as its baseline. This matches the installed JDK
+  25 and replaces the earlier FXGL 21.1 / JavaFX 21.0.1 choice.
+- Before editing the POM, the published [FXGL 25 POM](https://repo.maven.apache.org/maven2/com/github/almasb/fxgl/25/fxgl-25.pom)
+  returned HTTP 200 and identified fxgl inheriting group/version from
+  com.github.almasb:fxgl-framework:25. Its [published parent](https://repo.maven.apache.org/maven2/com/github/almasb/fxgl-framework/25/fxgl-framework-25.pom)
+  specifies source 25 and JavaFX 25.0.1. Maven then resolved the actual libraries.
+  The tree also selects Kotlin 2.3.0, Gluon Attach 4.0.24 and Jackson 2.19.4.
+  No additional direct dependencies were introduced.
 - Maven downloads JavaFX libraries and appropriate host natives. No separate
   JavaFX SDK, extra repository, JavaFX version override, hardcoded classifier
-  or module descriptor is added. Linux CI must still verify the recovered POM.
+  or module descriptor is added. Linux CI must still verify this exact alignment.
 
 ## POM change explained line by line
 
@@ -35,16 +40,20 @@ No second repository copy or student gameplay code was created.
 <dependency>
     <groupId>com.github.almasb</groupId>
     <artifactId>fxgl</artifactId>
-    <version>21.1</version>
+    <version>25</version>
 </dependency>
 ```
 
 1. `dependency` starts one Maven dependency declaration.
 2. `groupId` identifies the published framework group.
 3. `artifactId` selects the FXGL library and transitive framework components.
-4. `version` pins 21.1 rather than selecting a changing snapshot.
+4. `version` pins stable 25 rather than selecting a changing snapshot.
 5. The closing tag ends the declaration. No scope means compile scope, available
    to project compilation and runtime dependency use.
+
+The pre-existing `maven.compiler.release=25` is preserved: it selects Java 25
+language/API and bytecode targets. The pre-existing CI name and `java-version`
+remain Temurin 25. Compiler 3.14.1, Surefire 3.5.4 and JUnit 5.13.4 remain intact.
 
 No fictional game main class, launch plugin, packaging plugin or new game module
 is configured. Students still own responsibilities, relationships and contracts.
@@ -53,19 +62,19 @@ students' agreement before relevant parallel implementation.
 
 ## Historical versus new evidence
 
-On 27 November, the previous session resolved dependencies, passed the empty
+On 27 November, the FXGL 21.1 session resolved dependencies, passed the empty
 project build and compiled/launched the official unrelated UI sample on JDK 25.
 It observed Hello World, closed the window normally and received exit 0.
 Those results are historical, recorded separately in review.md.
 
-On 28 November, recovery repeated Java/Maven version checks and dependency tree
+Earlier on 28 November, FXGL 21.1 recovery repeated Java/Maven version checks and dependency tree
 inspection with the new Maven path. The tree and `clean verify` exited 0.
 The surviving external sample was freshly rebuilt with release 21, then its
 Hello World window was newly observed and closed. `javafx:run` exited 0.
 No Java or test source exists in the game repository, so its successful build
 does not establish game compilation, tests, gameplay or runnable packaging.
 
-New warnings were recorded rather than suppressed:
+Historical recovery warnings were recorded rather than suppressed:
 
 - Maven 3.10.2 reported six duplicate upstream profile IDs in
   `org.openjfx:javafx:21.0.1`, confirmed by `-X dependency:tree`. Profiles are
@@ -78,30 +87,51 @@ New warnings were recorded rather than suppressed:
 - On JDK 25, JavaFX warned about native access through System.load and
   deprecated Unsafe.allocateMemory. No critical sample error was observed.
 
-Local JDK 21 execution, teammate checks, submission runtime, gameplay acceptance
-and FXGL Linux CI remain UNVERIFIED. The existing CI is unchanged: ubuntu-latest,
-Temurin 21, `mvn -B clean verify`, PRs into main and pushes to main. Historical
-WS00 CI success predates FXGL. No headless graphical launch is added to CI.
+The historical JDK 21, teammate, submission-runtime, gameplay and FXGL Linux CI
+checks were UNVERIFIED at recovery. CI is now configured for ubuntu-latest,
+Temurin 25 and `mvn -B clean verify`, for PRs into main and pushes to main.
+Historical WS00 CI success predates FXGL; it proves no FXGL runtime or gameplay
+acceptance. A Java 25 workflow result still needs to be observed. No headless
+graphical launch is added to CI.
 
-## Current local tools and JDK 21 setup
+Final FXGL 25 alignment checks, separately executed later on 28 November:
+
+- Maven 3.10.2 on Temurin 25.0.3 resolved FXGL component modules at 25 and
+  selected every JavaFX artifact at 25.0.1. `clean verify` exited 0 at 04:42:20
+  Asia/Dhaka. No game/test sources exist; the JAR remains placeholder-only.
+- Verbose tree inspection identified Gluon Attach 4.0.24 requests for JavaFX
+  graphics 20.0.2, all omitted for conflict with selected 25.0.1. No mixed JavaFX
+  versions remain in the selected tree. Debug inspection traced six nonfatal
+  duplicate-profile warnings to the omitted upstream JavaFX 20.0.2 metadata.
+  No override or exclusion is needed for the observed successful resolution.
+- The official tag-25 UISample was downloaded unchanged with LICENSE to a new
+  external temporary exercise. One source compiled with release 25 at 04:42:24.
+  The actual window showed Hello World; Close ended `javafx:run` with exit 0 at
+  04:43:04. Engine output identified FXGL 25 / JavaFX 25.0.1 / Java 25.0.3.
+- A JavaFX `System.load` native-access warning occurred. No critical error or
+  Unsafe deprecation warning was observed during this run. Native-access options
+  can be reviewed when students supply their actual launch configuration;
+  no speculative game launcher is introduced here.
+- Teammate validation, submission environment, actual game behavior and matching
+  Java 25 / FXGL 25 Linux CI remain UNVERIFIED. Prior CI/sample results do not
+  establish these checks. review.md records the separate executions.
+
+## Current local tools and JDK 25 setup
 
 Windows 11 amd64; Temurin 25.0.3+9; JAVA_HOME currently points to
 `C:\Program Files\Eclipse Adoptium\jdk-25.0.3.9-hotspot`.
-No JDK 21 was found in inspected Program Files Adoptium/Java or user .jdks
-locations. This is not an exhaustive disk search. No installation or persistent
-environment change was performed by this recovery.
+This is the required target JDK. No additional JDK installation is needed for
+the Java 25 upgrade.
 
 Current Maven executable (use this path, not the former installation):
 
 `D:\JAVA GAME PROJECT\Important packages\apache-maven-3.10.2-bin\apache-maven-3.10.2\bin\mvn.cmd`
 
-Install Temurin 21 alongside 25 via the [Windows MSI instructions](https://adoptium.net/installation/windows/)
-or [archive instructions](https://adoptium.net/installation/archives/). MSI can
-configure JAVA_HOME/PATH; an extracted archive can be selected for a session.
-Replace the placeholder path below with the actual JDK 21 directory:
+Confirm Maven uses Temurin 25 and that the Java compiler release is configured
+as 25:
 
 ```powershell
-$env:JAVA_HOME = 'C:\path\to\your\jdk-21'
+$env:JAVA_HOME = 'C:\Program Files\Eclipse Adoptium\jdk-25.0.3.9-hotspot'
 $env:PATH = "$env:JAVA_HOME\bin;$env:PATH"
 $taskMaven = 'D:\JAVA GAME PROJECT\Important packages\apache-maven-3.10.2-bin\apache-maven-3.10.2\bin\mvn.cmd'
 Set-Location -LiteralPath 'D:\JAVA GAME PROJECT\IICT-Hoop'
@@ -113,27 +143,27 @@ git diff --check
 git status
 ```
 
-Confirm both version outputs say Java 21. In VS Code, use Java: Configure Java
+Confirm both version outputs say Java 25. In VS Code, use Java: Configure Java
 Runtime for the project JDK; the Java extension's own runtime may differ.
 Reopen terminals after persistent environment changes. Each student must verify
 their own machine rather than share installed JDK/Maven directories.
 
 ## Re-run the official external sample
 
-The surviving disposable exercise is located at:
+The newly verified FXGL 25 disposable exercise is located at:
 
-`C:\Users\Lenovo\AppData\Local\Temp\fxgl-21.1-official-ui-7a2027e8193a47d38bc8faf26955f985`
+`C:\Users\Lenovo\AppData\Local\Temp\fxgl-25-official-ui-c54f30413be440819d8c09fe9f26c59b`
 
-Its source is the unmodified upstream [21.1 UISample.java](https://github.com/AlmasB/FXGL/blob/21.1/fxgl-samples/src/main/java/basics/UISample.java),
+Its source is the unmodified upstream [25 UISample.java](https://github.com/AlmasB/FXGL/blob/25/fxgl-samples/src/main/java/basics/UISample.java),
 with upstream LICENSE preserved. Its independent Maven identity is
-`example.compatibility:official-fxgl-ui:1.0`, with FXGL 21.1, release 21,
+`example.compatibility:official-fxgl-ui:1.0`, with FXGL 25, release 25,
 compiler plugin 3.14.1 and javafx-maven-plugin 0.0.8 configured with the actual
 upstream `basics.UISample` entry point. It is not student-authored game code.
 
 After setting `$taskMaven` and the chosen JAVA_HOME as above:
 
 ```powershell
-$taskProbe = 'C:\Users\Lenovo\AppData\Local\Temp\fxgl-21.1-official-ui-7a2027e8193a47d38bc8faf26955f985'
+$taskProbe = 'C:\Users\Lenovo\AppData\Local\Temp\fxgl-25-official-ui-c54f30413be440819d8c09fe9f26c59b'
 Push-Location -LiteralPath $taskProbe
 try {
     & $taskMaven -B clean compile
@@ -144,8 +174,9 @@ try {
 ```
 
 Observe Hello World in the window, close it normally, and record JDK, OS,
-warnings, exit code and date in review.md. JDK 21 execution remains UNVERIFIED
-until actually repeated. If no desktop is available, record launch/render/shutdown
+warnings, exit code and date in review.md. This sample was compiled with release
+25 and observed on JDK 25. Full game behavior remains UNVERIFIED until students
+implement and exercise it. If no desktop is available, record launch/render/shutdown
 UNVERIFIED and stop; do not repeatedly try graphics in headless CI.
 
 To reproduce the same disposable exercise on the teammate's machine, configure
@@ -153,17 +184,17 @@ their JDK/Maven paths and run the following outside the game checkout. This
 downloads official educational code without creating a second game repository:
 
 ```powershell
-$taskProbe = Join-Path $env:TEMP ('fxgl-21.1-official-ui-' + [guid]::NewGuid().ToString('N'))
+$taskProbe = Join-Path $env:TEMP ('fxgl-25-official-ui-' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path "$taskProbe\src\main\java\basics" -Force | Out-Null
-$taskUpstream = 'https://raw.githubusercontent.com/AlmasB/FXGL/21.1'
+$taskUpstream = 'https://raw.githubusercontent.com/AlmasB/FXGL/25'
 Invoke-WebRequest "$taskUpstream/fxgl-samples/src/main/java/basics/UISample.java" -OutFile "$taskProbe\src\main\java\basics\UISample.java"
 Invoke-WebRequest "$taskUpstream/LICENSE" -OutFile "$taskProbe\LICENSE"
 @'
 <project xmlns="http://maven.apache.org/POM/4.0.0">
   <modelVersion>4.0.0</modelVersion>
   <groupId>example.compatibility</groupId><artifactId>official-fxgl-ui</artifactId><version>1.0</version>
-  <properties><maven.compiler.release>21</maven.compiler.release><project.build.sourceEncoding>UTF-8</project.build.sourceEncoding></properties>
-  <dependencies><dependency><groupId>com.github.almasb</groupId><artifactId>fxgl</artifactId><version>21.1</version></dependency></dependencies>
+  <properties><maven.compiler.release>25</maven.compiler.release><project.build.sourceEncoding>UTF-8</project.build.sourceEncoding></properties>
+  <dependencies><dependency><groupId>com.github.almasb</groupId><artifactId>fxgl</artifactId><version>25</version></dependency></dependencies>
   <build><plugins>
     <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId><version>3.14.1</version></plugin>
     <plugin><groupId>org.openjfx</groupId><artifactId>javafx-maven-plugin</artifactId><version>0.0.8</version><configuration><mainClass>basics.UISample</mainClass></configuration></plugin>
@@ -195,9 +226,9 @@ choose a JAR with runtime dependencies and a launch script, or a runtime image
 through `javafx:jlink` if students choose modules and dependencies are linkable.
 Native installers require target-OS builds and checking. No distribution option
 is configured/verified yet. Do not copy the old FXGL-MavenGradle template's
-Java 11 / FXGL 11.16 settings into this release-21 project.
+Java 11 / FXGL 11.16 settings into this release-25 project.
 
-Review the six-file diff, configure JDK 21 on both machines, repeat checks,
+Review the upgrade diff, configure JDK 25 on both machines, repeat checks,
 and complete the student-authored shared design checkpoint before implementation.
 WS05 remains the required single-player gate before WS06 multiplayer.
 
@@ -205,11 +236,11 @@ After explicit student approval only, the recommended commands are:
 
 ```powershell
 git diff --check
-git add -- pom.xml README.md plan.md execute.md review.md docs/FXGL-transition.md
-git commit -m "chore: restore FXGL transition and balanced workstreams"
+git add -- pom.xml .github/workflows/ci.yml README.md plan.md execute.md review.md docs/FXGL-transition.md
+git commit -m "chore: align Java 25 and stable FXGL 25"
 git push -u origin chore/fxgl-stack-transition
 ```
 
 These commands are recommendations, not executed actions. Review an authorized
 PR's Linux CI before merging; build success does not prove graphical/gameplay
-acceptance. This recovery stages, commits, pushes and merges nothing.
+acceptance. This alignment stages, commits, pushes and merges nothing.
