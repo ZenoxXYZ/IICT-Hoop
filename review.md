@@ -87,7 +87,7 @@ student-authored gameplay or invent commits to populate this table.
 | Check | Evidence | Status |
 | --- | --- | --- |
 | Clean checkout builds on both students' machines | TBD | UNVERIFIED |
-| Java 21 submission runtime confirmed | TBD | UNVERIFIED |
+| Java 25 submission runtime confirmed | TBD | UNVERIFIED |
 | Tests discovered, executed and counted | TBD | UNVERIFIED |
 | Single-player gate passed | TBD | UNVERIFIED |
 | All approved requirements accepted; scope changes recorded | TBD | UNVERIFIED |
@@ -153,7 +153,7 @@ the uncommitted chore/fxgl-stack-transition working tree based on 289795c.
 The earlier uncommitted transition files were lost with the local checkout.
 Recovery below reconstructs those six files in the restored permanent workspace.
 
-## New recovery verification — 28 November 2026 (Asia/Dhaka)
+## Historical recovery verification — 28 November 2026 (Asia/Dhaka)
 
 Checker: AI-assisted infrastructure session. Working tree: chore/fxgl-stack-transition
 based on 289795c4950e586aeb3386aee6a2b4d8e2d788db.
@@ -189,7 +189,8 @@ The external sample is upstream educational code, not student-authored gameplay.
 Its source, POM and launch commands remain outside this checkout; see
 [docs/FXGL-transition.md](docs/FXGL-transition.md). No game architecture, game
 entry point or graphical game implementation was generated. JDK 25 sample
-success is limited evidence; the documented baseline remains JDK 21.
+success was limited evidence; the baseline at that recovery was JDK 21.
+The final Java 25 / FXGL 25 alignment below supersedes that configuration.
 
 Recovery diff review: `git status` and `git diff` inspected; `git diff --check`
 exited 0. POM XML parsing succeeded. Only pom.xml, README.md, plan.md, execute.md,
@@ -197,3 +198,53 @@ review.md and new docs/FXGL-transition.md are changed. AGENTS.md, problem.md,
 the CI workflow and all src files are unchanged. Nothing is staged, committed,
 pushed or merged. Recommended commit/push commands are instructions in the
 transition guide, not executed actions or contribution evidence.
+
+## Final Java 25 / stable FXGL 25 alignment — 28 November 2026 (Asia/Dhaka)
+
+Checker: AI-assisted infrastructure session. Branch chore/fxgl-stack-transition,
+working tree based on e63fc8d (the committed FXGL transition). Prior inspection
+found six unstaged changes: .github/workflows/ci.yml, README.md,
+docs/FXGL-transition.md, execute.md, pom.xml and review.md. All diffs were read;
+a temporary patch snapshot was saved outside the checkout before further edits.
+The intentional compiler release 25, Temurin 25 CI, Java 25 release checklist,
+current Maven path and supporting documentation changes were preserved.
+
+This section records newly executed alignment checks. All preceding WS00,
+FXGL 21.1 and release-21 sample results remain historical. Current configuration
+is Temurin 25, compiler release 25, FXGL 25 and transitive JavaFX 25.0.1.
+
+| New alignment check | Actual result | Status |
+| --- | --- | --- |
+| Official release and artifact, before POM edit | Official release 25 identifies Java 25 / JavaFX 25.0.1 baseline. Maven Central FXGL 25 POM returned HTTP 200, artifact fxgl with parent com.github.almasb:fxgl-framework:25; parent properties source.version=25, jfx.version=25.0.1 | VERIFIED |
+| java -version / Maven -version | Temurin 25.0.3+9; Maven 3.10.2 at D:\JAVA GAME PROJECT\Important packages\apache-maven-3.10.2-bin\apache-maven-3.10.2, runtime JDK 25.0.3; Windows 11 amd64. Escalated Maven version execution succeeded after initial sandbox Access is denied message | VERIFIED |
+| Maven -B dependency:tree | Exit 0 at 04:42:10; FXGL modules 25; all selected JavaFX base/graphics/controls/fxml/media artifacts 25.0.1 including win classifiers; Kotlin 2.3.0, Gluon Attach 4.0.24, Jackson 2.19.4; JUnit Jupiter 5.13.4 retained | PASS |
+| Verbose filtered JavaFX tree | Exit 0 at 04:42:45; Gluon Attach audio/storage/util/lifecycle request javafx-graphics:20.0.2 at runtime, omitted for conflict with 25.0.1. No mixed versions in selected JavaFX dependencies | PASS, mediated older requests |
+| Debug dependency tree | Exit 0; six duplicate-profile warnings traced through Gluon Attach to omitted org.openjfx:javafx:20.0.2 metadata; profiles linux-x86_64, linux-aarch64, macosx-x86_64, macosx-aarch64, windows-x86_64 and windows-x86 | PASS with nonfatal upstream warnings |
+| Maven -B clean verify | Exit 0 / BUILD SUCCESS at 04:42:20; compiler 3.14.1 and Surefire 3.5.4 unchanged. No Java/test sources; placeholder-only JAR produced | PASS, infrastructure only |
+| Official tag-25 external sample clean compile | Fresh download of upstream UISample.java and LICENSE to a separate disposable temporary folder; one source compiled with release 25; exit 0 at 04:42:24 | PASS |
+| Actual FXGL 25 graphical output | Computer Use observed Untitled 0.0 window with Hello World text; engine logged FXGL 25 / JavaFX 25.0.1 / Java 25.0.3 on Windows | PASS, limited official sample |
+| Sample normal shutdown | Window Close clicked; javafx:run returned BUILD SUCCESS / exit 0 at 04:43:04 | PASS |
+| Runtime warnings | System.load native-access warning from javafx.graphics; no critical error or Unsafe warning observed in this run. Older FXGL 21.1 runtime warnings remain historical | OBSERVED |
+| Existing intentional CI edit | Temurin 25 setup and java-version '25' preserved; ubuntu-latest, Maven verify command, triggers and permissions retained | CONFIGURATION INSPECTED |
+| Exact Java 25 / FXGL 25 GitHub Actions run | Not executed for this uncommitted alignment | UNVERIFIED |
+| Teammate, submission runtime/package, game behavior and tests | No evidence supplied; game/test sources remain absent | UNVERIFIED |
+
+References: [FXGL repository](https://github.com/AlmasB/FXGL),
+[stable release 25](https://github.com/AlmasB/FXGL/releases/tag/25),
+[Maven Central FXGL 25 POM](https://repo.maven.apache.org/maven2/com/github/almasb/fxgl/25/fxgl-25.pom),
+[published parent POM](https://repo.maven.apache.org/maven2/com/github/almasb/fxgl-framework/25/fxgl-framework-25.pom).
+
+The sample is unchanged official educational code outside the game checkout:
+`C:\Users\Lenovo\AppData\Local\Temp\fxgl-25-official-ui-c54f30413be440819d8c09fe9f26c59b`.
+Its own POM uses FXGL 25, release 25, compiler 3.14.1 and
+javafx-maven-plugin 0.0.8 with the actual upstream basics.UISample entry point.
+No game entry point, explicit JavaFX dependency, override or exclusion was added
+to IICT Hoop. Balanced workstreams, student design placeholders, the shared design
+checkpoint, single-player gate, approved requirements and academic restrictions
+are preserved. No second repository copy or gameplay implementation was created.
+
+Final diff review: `git diff --check` exited 0; seven files are modified relative
+to e63fc8d (the original six plus plan.md), all unstaged. The CI diff still
+contains exactly the pre-existing Temurin 21-to-25 name/version change.
+AGENTS.md, problem.md and all src files have no diff. No commit, push or merge
+was performed during this alignment.

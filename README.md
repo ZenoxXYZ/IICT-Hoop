@@ -5,6 +5,7 @@ A Java OOP arcade basketball game set in SUST IICT
 
 WS00 is merged through PR #1. The FXGL transition lost with the local checkout
 was reconstructed on 28 November 2026, including balanced workstream ownership.
+The final framework alignment uses Java 25, FXGL 25 and JavaFX 25.0.1.
 No game classes, gameplay, graphical game interface or tests are implemented.
 There is no runnable game entry point.
 Submission: 3 December 2026. CP lab final: 5 December 2026.
@@ -25,23 +26,22 @@ and actual verification evidence in [review.md](review.md).
 
 ## Prerequisites
 
-- Temurin JDK 21 recommended for parity with CI and FXGL 21.1's documented baseline.
+- Temurin JDK 25 (LTS) for the configured compiler target, local runtime and CI.
 - Maven 3.10.2 in the supplied environment; confirm Maven works on both machines.
 - Git; VS Code is optional. Open the repository folder containing pom.xml.
 - Network access for Maven's first dependency/plugin downloads.
 
-The selected stack is Java release 21, FXGL 21.1 and transitive JavaFX 21.0.1,
+The selected stack is Java release 25, FXGL 25 and transitive JavaFX 25.0.1,
 replacing the planned Swing/Java2D approach. FXGL builds on JavaFX's rendering
 and UI facilities. Maven supplies JavaFX and the host platform's native libraries;
 this Maven setup does not require a separate JavaFX SDK. Avoid direct JavaFX
 version overrides and hardcoded Windows classifiers.
 
-The [official FXGL table](https://github.com/AlmasB/FXGL/wiki) maps 21.1 to
-Java 21-24. Only Temurin 25.0.3 was found in the standard JDK locations checked
-locally; JDK 21 execution remains UNVERIFIED. Install Temurin 21 alongside 25
-using the [MSI or archive options](https://adoptium.net/installation/windows/),
-then select it through JAVA_HOME, PATH and VS Code's Java runtime configuration.
-Both students must confirm their machines and the submission runtime.
+The [official FXGL 25 release](https://github.com/AlmasB/FXGL/releases/tag/25)
+sets Java 25 and JavaFX 25.0.1 as its baseline. Maven Central's published artifact
+was checked before the upgrade. The installed Temurin 25.0.3 matches this Java
+baseline; no additional JDK installation is required here. Both students still
+need to confirm their machines and the submission runtime.
 
 ## Build
 
@@ -73,19 +73,25 @@ or launch plugin is configured. Launch and packaging options are explained in
 
 ## Verification status
 
-- Historical, 27 November: the previous transition build and external official
+- Historical, 27 November: the FXGL 21.1 transition build and external official
   UI sample compilation, visible window/text and normal shutdown passed on
   JDK 25. These are historical results from the earlier session.
-- New recovery checks, 28 November: Maven 3.10.2 on Temurin 25.0.3 resolved
+- Historical recovery checks, earlier on 28 November: Maven 3.10.2 on Temurin 25.0.3 resolved
   FXGL 21.1 and JavaFX 21.0.1 with no mixed JavaFX versions; repository
   `mvn -B clean verify` passed with exit 0. The official external
   UI sample was recompiled at release 21, visibly displayed Hello World and
   closed with Maven exit 0. Repository build evidence is recorded in review.md.
-- Six upstream JavaFX metadata warnings and JDK 25 native-access/Unsafe warnings
-  are documented, along with a Gluon repository metadata checksum warning.
-  The limited sample check does not prove full JDK 25 support.
-- JDK 21 local execution, teammate verification, submission runtime, gameplay
-  acceptance and FXGL Linux CI remain UNVERIFIED. Historical WS00 CI predates FXGL.
+- Final alignment checks, 28 November: FXGL 25 resolved with all selected JavaFX
+  artifacts at 25.0.1; `clean verify` passed on Temurin 25.0.3 / Maven 3.10.2.
+  The official FXGL 25 external UI sample compiled with release 25, visibly
+  displayed Hello World and closed normally with Maven exit 0.
+- Gluon Attach's JavaFX graphics 20.0.2 requests are omitted in favor of 25.0.1;
+  their metadata produces six nonfatal warnings. A native-access warning appeared
+  at sample launch. No critical error or Unsafe warning was observed in this
+  FXGL 25 run; older warnings remain in the historical records.
+- Full game behavior on Java 25, teammate verification, submission runtime,
+  gameplay acceptance and Java 25 FXGL Linux CI remain UNVERIFIED. Historical
+  WS00 CI predates FXGL.
 
 ## Standard Maven layout
 
@@ -108,7 +114,7 @@ and directory layout. Do not share local JDK/Maven installation folders. Agree
 contracts in plan.md, work on separate task branches, run verification, and
 review pull requests into main. Commit feature-specific student-authored changes
 with clear messages. CI runs on PRs targeting main and pushes to main, using
-Temurin 21 and `mvn -B clean verify`.
+Temurin 25 and `mvn -B clean verify`.
 
 Follow [AGENTS.md](AGENTS.md): AI may explain existing code and Java APIs, review
 student code, teach through unrelated examples, and help fix specific bugs with
