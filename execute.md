@@ -1,42 +1,50 @@
 # Provisional workstreams
 
-All dependencies below are planning dependencies, not a game architecture.
-Students must author and agree the relevant contracts in plan.md before
-parallel work. Developer A/B identities remain TBD. Status here records no
-verified gameplay implementation.
+Developer A/B identities remain TBD. Ownership is planned, not evidence of
+implementation. Students own game architecture and contracts in plan.md.
 
-| WS | Scope | Owner | Depends on | Acceptance criteria | Implementation status |
-| --- | --- | --- | --- | --- | --- |
-| WS00 | Repository and environment | Shared | None | Governance reviewed; Maven verification on both machines; CI run recorded | UNVERIFIED; foundation prepared locally only |
-| WS01 | Graphical interface | Developer B | WS00; student design agreement | IICT interior, fixed first-person low-angle 2.5D view, stationary hoop/camera; student review | UNVERIFIED |
-| WS02 | Shooting and ball behavior | Developer A | WS00; student design agreement | Keyboard hold/release with power and timing demonstrated | UNVERIFIED |
-| WS03 | Round configuration and session | Developer B | WS00; student design agreement; WS01 integration | All four durations selectable; visible countdown; restart/menu behavior reviewed | UNVERIFIED |
-| WS04 | Basket detection and scoring | Developer A | WS02; student contract agreement | Successful baskets award ten points; missed attempts and duplicate scoring checked | UNVERIFIED |
-| WS05 | Single-player integration | Shared | WS01, WS02, WS03, WS04 | Complete single-player round through final result, restart, and menu; evidence recorded | UNVERIFIED |
-| WS06 | Offline multiplayer | Shared | WS05 gate passed; student multiplayer design agreement | Simultaneous offline two-player round; independent scores; winner/tie; contingency only by recorded decision | UNVERIFIED |
-| WS07 | Visual refinement | Developer B; Developer A review | WS05; coordinate with WS06 | Readable score/countdown/results and consistent setting; no acceptance regressions | UNVERIFIED |
-| WS08 | Testing and quality audit | Shared | WS05 for initial audit; WS06/WS07 for final audit | Actual test results, bug records, OOP evidence, and contribution audit in review.md | UNVERIFIED |
-| WS09 | Documentation and submission | Shared | WS08; final release review | Accurate README, build/run instructions, release checklist and submission by 3 December 2026 | UNVERIFIED |
+Both students must complete and jointly approve the relevant shared design
+checkpoint before parallel implementation. Contract agreement is distinct from
+completed implementation: start prerequisites allow individual work; integration
+dependencies identify the actual work needed for acceptance.
+
+| WS | Scope | Owner | Start prerequisites | Integration / acceptance dependencies | Acceptance criteria | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| WS00 | Repository and environment | Shared | None | Both machines and CI | Governance and Maven foundation; evidence in review.md | MERGED via PR #1; historical CI PASS; teammate UNVERIFIED |
+| WS01-A | In-game graphical environment | Developer A | WS00; relevant shared design/visual/asset agreements | Coordinate WS01-B and WS02 | IICT interior/assets/hoop visualization; fixed first-person low-angle 2.5D view; stationary camera/hoop; student review | UNVERIFIED |
+| WS01-B | Application interface | Developer B | WS00; relevant shared design/window/navigation agreements | Coordinate WS01-A and WS03 | Application window, menus and layouts reviewed and integrated | UNVERIFIED |
+| WS02 | Shooting and ball behavior | Developer A | WS00; relevant shared design/input/state/outcome agreements | WS01-A visuals; WS03 lifecycle; WS04 outcomes | Keyboard hold/release, power, timing, ball behavior and animation demonstrated | UNVERIFIED |
+| WS03 | Round and session management | Developer B | WS00; relevant shared design/lifecycle/navigation/display agreements | WS01-B navigation; WS02/WS04 coordination | Mode selection, 30/60/90/120-second durations, countdown, session lifecycle, restart/menu navigation | UNVERIFIED |
+| WS04 | Basket detection and scoring | Developer B | WS00; relevant shared design/ball/outcome/scoring agreements with A | WS02 actual ball behavior; WS03 lifecycle | Ten points per successful basket; misses and duplicate scoring checked | UNVERIFIED |
+| WS05 | Single-player integration | Shared | WS01-A, WS01-B, WS02, WS03, WS04 ready for integration | All constituent work accepted together | Complete round through final result, restart and menu; recorded evidence | UNVERIFIED |
+| WS06 | Offline multiplayer | Shared | WS05 gate PASSED; student multiplayer design/contract agreement | Accepted single-player behavior and coordinated inputs/scores/results | Simultaneous offline two-player round; independent scores; winner/tie; contingency only by recorded decision | UNVERIFIED |
+| WS07 | Coordinated visual refinement | Shared: A gameplay visuals; B HUD/menus/results | Relevant visual agreements; WS05 for coordinated acceptance | Coordinate with WS06 | A refines gameplay visuals; B refines HUD/countdown, menus and results; consistent setting; no acceptance regressions | UNVERIFIED |
+| WS08 | Testing, debugging and OOP audit | Shared | Checks throughout; WS05 for initial consolidated audit | WS06/WS07 for final audit | Actual test results, bug records, OOP evidence and contribution audit in review.md | UNVERIFIED |
+| WS09 | Documentation, packaging and submission | Shared | WS08; final release review | Student entry point, agreed target OS/runtime and actual package | Accurate build/run instructions; tested runnable packaging; submission by 3 December 2026 | UNVERIFIED |
 
 ## First major delivery gate: single-player
 
 WS05 must pass with recorded evidence before starting WS06 implementation.
-Compilation alone never satisfies this gate. Keep defects and decisions visible
-in review.md and plan.md. Testing and review occur during every workstream;
-WS08 consolidates evidence rather than postponing checks until the end.
+Compilation alone never satisfies this gate. Record defects and decisions in
+review.md and plan.md. Testing and review occur throughout; WS08 consolidates
+evidence rather than postponing checks until the end.
 
 ## Working agreement
 
-- Agree shared contracts together before splitting implementation.
+- Both students author and approve relevant responsibilities, relationships and
+  contracts at the shared checkpoint in plan.md before splitting implementation.
+- An agreed contract does not mean its producer is finished. For example, WS04
+  can begin after agreement with A; acceptance against real ball behavior needs WS02.
 - Use separate task branches and feature-specific commits authored by students.
-- Keep changes focused; ask the other developer to review integration boundaries.
+- Keep changes focused and have the other developer review integration boundaries.
 - Run Maven verification before proposing integration into main.
-- Record actual contributor, files, review, and check evidence.
-- Do not fabricate progress or mark a workstream complete without evidence.
+- Record actual contributor, files, reviews and check evidence; never invent progress.
 - No AI-authored gameplay. No AI commit/push without explicit student approval.
 
-## Decisions still required
+## Transition infrastructure status
 
-Developer A/B mapping; Java 21 compatibility on teammate and submission machine;
-student-authored architecture/contracts; timing of reviews; multiplayer fallback
-decision if needed. All remain PENDING.
+The lost transition was reconstructed on 28 November 2026. Historical results
+from 27 November and new recovery checks are separated in review.md. No gameplay
+workstream is complete because a build or external framework sample passes.
+JDK 21 local execution, FXGL Linux CI, teammate validation, submission runtime,
+student design/contracts, review timing and any multiplayer fallback remain PENDING.

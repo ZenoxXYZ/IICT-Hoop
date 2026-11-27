@@ -3,9 +3,10 @@ A Java OOP arcade basketball game set in SUST IICT
 
 ## Current status
 
-Planned student project: IICT Hoop. WS00 prepares repository governance and build
-infrastructure only. No game classes, gameplay, graphical game interface, or
-tests are implemented in this foundation. There is no runnable game entry point.
+WS00 is merged through PR #1. The FXGL transition lost with the local checkout
+was reconstructed on 28 November 2026, including balanced workstream ownership.
+No game classes, gameplay, graphical game interface or tests are implemented.
+There is no runnable game entry point.
 Submission: 3 December 2026. CP lab final: 5 December 2026.
 
 ## Planned features
@@ -24,13 +25,23 @@ and actual verification evidence in [review.md](review.md).
 
 ## Prerequisites
 
-- JDK 21 recommended for parity with CI. JDK 25 may compile with release 21.
+- Temurin JDK 21 recommended for parity with CI and FXGL 21.1's documented baseline.
 - Maven 3.10.2 in the supplied environment; confirm Maven works on both machines.
 - Git; VS Code is optional. Open the repository folder containing pom.xml.
 - Network access for Maven's first dependency/plugin downloads.
 
-Java release 21 is provisional until the teammate and submission runtime are
-confirmed. Swing and Java2D come with the JDK; no extra UI dependency is needed.
+The selected stack is Java release 21, FXGL 21.1 and transitive JavaFX 21.0.1,
+replacing the planned Swing/Java2D approach. FXGL builds on JavaFX's rendering
+and UI facilities. Maven supplies JavaFX and the host platform's native libraries;
+this Maven setup does not require a separate JavaFX SDK. Avoid direct JavaFX
+version overrides and hardcoded Windows classifiers.
+
+The [official FXGL table](https://github.com/AlmasB/FXGL/wiki) maps 21.1 to
+Java 21-24. Only Temurin 25.0.3 was found in the standard JDK locations checked
+locally; JDK 21 execution remains UNVERIFIED. Install Temurin 21 alongside 25
+using the [MSI or archive options](https://adoptium.net/installation/windows/),
+then select it through JAVA_HOME, PATH and VS Code's Java runtime configuration.
+Both students must confirm their machines and the submission runtime.
 
 ## Build
 
@@ -39,21 +50,42 @@ From the repository root in PowerShell:
 ```powershell
 java -version
 mvn -version
-mvn clean verify
+mvn -B dependency:tree
+mvn -B clean verify
 ```
 
 If Maven is not on PATH, use the installed executable directly:
 
 ```powershell
-& 'D:\JAVA GAME PROJECT\Important packages\apache-maven-3.10.2\bin\mvn.cmd' clean verify
+$taskMaven = 'D:\JAVA GAME PROJECT\Important packages\apache-maven-3.10.2-bin\apache-maven-3.10.2\bin\mvn.cmd'
+& $taskMaven -version
+& $taskMaven -B dependency:tree
+& $taskMaven -B clean verify
 ```
 
 That installation path is specific to one machine. Each student should configure
 their own PATH/JAVA_HOME and verify the JDK reported by `mvn -version`.
 With no Java files or tests, a successful build verifies only initial build
 configuration. It proves no gameplay behavior or runtime compatibility.
-Any generated empty JAR is not a playable game. Launch/package instructions
-will be added after students independently implement the application.
+Any generated placeholder-only JAR is not a playable game. No game entry point
+or launch plugin is configured. Launch and packaging options are explained in
+[docs/FXGL-transition.md](docs/FXGL-transition.md), without choosing game architecture.
+
+## Verification status
+
+- Historical, 27 November: the previous transition build and external official
+  UI sample compilation, visible window/text and normal shutdown passed on
+  JDK 25. These are historical results from the earlier session.
+- New recovery checks, 28 November: Maven 3.10.2 on Temurin 25.0.3 resolved
+  FXGL 21.1 and JavaFX 21.0.1 with no mixed JavaFX versions; repository
+  `mvn -B clean verify` passed with exit 0. The official external
+  UI sample was recompiled at release 21, visibly displayed Hello World and
+  closed with Maven exit 0. Repository build evidence is recorded in review.md.
+- Six upstream JavaFX metadata warnings and JDK 25 native-access/Unsafe warnings
+  are documented, along with a Gluon repository metadata checksum warning.
+  The limited sample check does not prove full JDK 25 support.
+- JDK 21 local execution, teammate verification, submission runtime, gameplay
+  acceptance and FXGL Linux CI remain UNVERIFIED. Historical WS00 CI predates FXGL.
 
 ## Standard Maven layout
 
@@ -83,6 +115,8 @@ student code, teach through unrelated examples, and help fix specific bugs with
 line-by-line explanations. AI must not implement game features or gameplay.
 No AI commit, push, merge or repository settings changes without explicit approval.
 
-For the full foundation explanation, line-by-line configuration walkthroughs,
-local verification record, and next commands, read
-[docs/WS00-foundation.md](docs/WS00-foundation.md).
+The current permanent workspace is `D:\JAVA GAME PROJECT\IICT-Hoop`.
+[docs/WS00-foundation.md](docs/WS00-foundation.md) is a historical handoff; its
+copied-workspace and Maven paths describe that earlier session only. Current
+configuration, line-by-line POM explanation, JDK setup and sample commands are
+in [docs/FXGL-transition.md](docs/FXGL-transition.md).
