@@ -26,6 +26,9 @@ replay_pid*
 # Maven output in any module
 target/
 
+# FXGL runtime data
+/system/
+
 # IDE and machine-specific configuration
 .idea/
 *.iml
