@@ -4,9 +4,19 @@ import com.almasb.fxgl.app.GameApplication;
 import com.almasb.fxgl.app.GameSettings;
 import com.almasb.fxgl.app.scene.GameView;
 import com.almasb.fxgl.dsl.FXGL;
+import javafx.scene.control.ProgressBar;
+import javafx.scene.input.KeyCode;
 
 // Configures the window and installs the static M02 environment.
 public class IICTHoopApp extends GameApplication {
+    private final Shot shot = new Shot();
+    private final ProgressBar power = new ProgressBar(0);
+
+    @Override
+    protected void initInput() {
+        FXGL.onKeyDown(KeyCode.SPACE, () -> shot.press());
+        FXGL.onKeyUp(KeyCode.SPACE, () -> shot.release());
+    }
     @Override
     protected void initSettings(GameSettings settings) {
         settings.setTitle("IICT Hoop");
@@ -25,6 +35,18 @@ public class IICTHoopApp extends GameApplication {
         ArcadeEnvironment environment = new ArcadeEnvironment();
         environment.addToScene();
         FXGL.getGameScene().addGameView(new GameView(new Basketball(), 20));
+    }
+
+    @Override
+    protected void initUI() {
+        power.setPrefWidth(180);
+        FXGL.addUINode(power, 390, 515);
+    }
+
+    @Override
+    protected void onUpdate(double seconds) {
+        shot.update(seconds);
+        power.setProgress(shot.getPower());
     }
     public static void main(String[] args) {
         launch(args);
