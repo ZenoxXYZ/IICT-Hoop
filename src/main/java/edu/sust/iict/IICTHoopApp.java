@@ -4,6 +4,7 @@ import com.almasb.fxgl.app.GameApplication;
 import com.almasb.fxgl.app.GameSettings;
 import com.almasb.fxgl.app.scene.GameView;
 import com.almasb.fxgl.dsl.FXGL;
+import com.almasb.fxgl.input.UserAction;
 import javafx.scene.input.KeyCode;
 import javafx.application.Platform;
 
@@ -17,12 +18,16 @@ public class IICTHoopApp extends GameApplication {
 
     @Override
     protected void initInput() {
-        FXGL.onKeyDown(KeyCode.SPACE, () -> {
-            if (session.getState() == GameSession.State.PLAYING) shot.press();
-        });
-        FXGL.onKeyUp(KeyCode.SPACE, () -> {
-            if (session.getState() == GameSession.State.PLAYING) shot.release();
-        });
+        FXGL.getInput().addAction(new UserAction("Shoot") {
+            @Override
+            protected void onActionBegin() {
+                if (session.getState() == GameSession.State.PLAYING) shot.press();
+            }
+            @Override
+            protected void onActionEnd() {
+                if (session.getState() == GameSession.State.PLAYING) shot.release();
+            }
+        }, KeyCode.SPACE);
         FXGL.onKeyDown(KeyCode.ESCAPE, this::mainMenu);
     }
     @Override
