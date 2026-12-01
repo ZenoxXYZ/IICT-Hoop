@@ -14,7 +14,7 @@ public final class GameUI extends Group {
     private final Label hint = label(20, 494);
     private final ProgressBar power = new ProgressBar(0);
     private final Label feedback = label(414, 325);
-    private final Rectangle target = new Rectangle(500, 515, 14, 16);
+    private final Rectangle target = new Rectangle(487, 515, 40, 16);
     private final RoundPanel menu;
     private final RoundPanel results;
     private GameSession.State shown;

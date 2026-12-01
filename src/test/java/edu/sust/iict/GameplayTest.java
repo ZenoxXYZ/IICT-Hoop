@@ -4,6 +4,19 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class GameplayTest {
+    @Test void realisticHoldTimesScoreButExtremesMiss() {
+        for (double hold : new double[]{0.78, 0.85, 0.91, 1.0, 1.05}) {
+            Shot shot = shot(hold / Shot.CHARGE_SECONDS);
+            assertFalse(shot.isDescending());
+            assertFalse(shot.update(0.7));
+            assertTrue(shot.getY() < 240, "Ball must arc above the opening");
+            assertTrue(shot.update(0.7));
+            assertTrue(shot.isDescending());
+            assertEquals(shot.getLandingY(), shot.getY(), 0.00001);
+            assertEquals(10, rule().points(shot.getX(), shot.getY(), 17.48));
+            assertFalse(shot.update(0.01));
+        }
+    }
     private Shot shot(double power) {
         Shot shot = new Shot();
         shot.aim(480, 240);

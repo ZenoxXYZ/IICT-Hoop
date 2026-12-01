@@ -12,6 +12,7 @@ import javafx.application.Platform;
 public class IICTHoopApp extends GameApplication {
     private final Shot shot = new Shot();
     private Basketball ball;
+    private GameView ballView;
     private BasketRule rule;
     private final GameSession session = new GameSession();
     private GameUI ui;
@@ -51,7 +52,8 @@ public class IICTHoopApp extends GameApplication {
         Hoop hoop = environment.getHoop();
         rule = new RimRule(hoop.getRimX(), hoop.getRimY(), hoop.getRimWidth(), hoop.getRimHeight());
         ball = new Basketball();
-        FXGL.getGameScene().addGameView(new GameView(ball, 20));
+        ballView = new GameView(ball, 35);
+        FXGL.getGameScene().addGameView(ballView);
     }
 
     @Override
@@ -81,6 +83,8 @@ public class IICTHoopApp extends GameApplication {
             if (ui != null) ui.shotResult(points);
         }
         if (ball != null) ball.place(shot.getX(), shot.getY(), shot.getScale());
+        // Approach in front of the net, then descend between the rim halves.
+        if (ballView != null) ballView.setZ(shot.isDescending() ? 20 : 35);
         if (ball != null) ball.setVisible(session.getState() == GameSession.State.PLAYING);
         if (ui != null) ui.refresh(session, shot);
     }

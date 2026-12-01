@@ -82,6 +82,9 @@ public class GameSmoke extends IICTHoopApp {
         GameUI ui = (GameUI) field("ui");
         GameSession session = (GameSession) field("session");
         Shot shot = (Shot) field("shot");
+        Basketball ball = (Basketball) field("ball");
+        com.almasb.fxgl.app.scene.GameView ballView =
+                (com.almasb.fxgl.app.scene.GameView) field("ballView");
         capture(ui, "smoke-menu");
         for (int duration : new int[]{30, 60, 90, 120}) {
             ((ChoiceBox<Integer>) find(ui, "duration")).setValue(duration);
@@ -92,7 +95,13 @@ public class GameSmoke extends IICTHoopApp {
             check(Math.abs(shot.getPower() - 0.65) < 0.0001, "charging");
             FXGL.getInput().mockKeyRelease(KeyCode.SPACE);
             check(shot.isFlying(), "release shoots");
-            onUpdate(1.4);
+            onUpdate(0.7);
+            check(ballView.getZ() == 35 && ball.getTranslateY() < 240, "ascent in front, above rim");
+            capture(ui, "smoke-ascent");
+            onUpdate(0.7);
+            check(ballView.getZ() == 20, "descent between rim halves");
+            check(Math.abs(ball.localToScene(0, 0).getX() - 480) < 0.01
+                    && Math.abs(ball.localToScene(0, 0).getY() - 240) < 0.01, "rendered center equals logical rim");
             check(session.getScore() == 10, "basket scores");
             capture(ui, "smoke-basket");
             onUpdate(0.01);
