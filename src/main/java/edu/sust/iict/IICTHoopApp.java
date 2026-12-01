@@ -14,13 +14,17 @@ public class IICTHoopApp extends GameApplication {
     private final ProgressBar power = new ProgressBar(0);
     private Basketball ball;
     private BasketRule rule;
-    private int score;
+    private final GameSession session = new GameSession();
     private final Label scoreLabel = new Label();
 
     @Override
     protected void initInput() {
-        FXGL.onKeyDown(KeyCode.SPACE, () -> shot.press());
-        FXGL.onKeyUp(KeyCode.SPACE, () -> shot.release());
+        FXGL.onKeyDown(KeyCode.SPACE, () -> {
+            if (session.getState() == GameSession.State.PLAYING) shot.press();
+        });
+        FXGL.onKeyUp(KeyCode.SPACE, () -> {
+            if (session.getState() == GameSession.State.PLAYING) shot.release();
+        });
     }
     @Override
     protected void initSettings(GameSettings settings) {
@@ -39,6 +43,7 @@ public class IICTHoopApp extends GameApplication {
     protected void initGame() {
         ArcadeEnvironment environment = new ArcadeEnvironment();
         environment.addToScene();
+        session.start(60);
         shot.aim(environment.getHoop().getRimX(), environment.getHoop().getRimY());
         Hoop hoop = environment.getHoop();
         rule = new RimRule(hoop.getRimX(), hoop.getRimY(), hoop.getRimWidth(), hoop.getRimHeight());
@@ -56,8 +61,10 @@ public class IICTHoopApp extends GameApplication {
 
     @Override
     protected void onUpdate(double seconds) {
-        if (shot.update(seconds)) score += rule.points(shot.getX(), shot.getLandingY(), Basketball.RADIUS * 0.46);
-        scoreLabel.setText("SCORE  " + score);
+        session.update(seconds);
+        if (session.getState() != GameSession.State.PLAYING) shot.reset();
+        else if (shot.update(seconds)) session.addPoints(rule.points(shot.getX(), shot.getLandingY(), Basketball.RADIUS * 0.46));
+        scoreLabel.setText("SCORE " + session.getScore() + "     TIME " + (int) Math.ceil(session.getRemaining()));
         if (ball != null) ball.place(shot.getX(), shot.getY(), shot.getScale());
         power.setProgress(shot.getPower());
     }
