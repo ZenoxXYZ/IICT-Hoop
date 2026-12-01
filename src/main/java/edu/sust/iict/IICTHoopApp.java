@@ -6,12 +6,16 @@ import com.almasb.fxgl.app.scene.GameView;
 import com.almasb.fxgl.dsl.FXGL;
 import javafx.scene.control.ProgressBar;
 import javafx.scene.input.KeyCode;
+import javafx.scene.control.Label;
 
 // Configures the window and installs the static M02 environment.
 public class IICTHoopApp extends GameApplication {
     private final Shot shot = new Shot();
     private final ProgressBar power = new ProgressBar(0);
     private Basketball ball;
+    private BasketRule rule;
+    private int score;
+    private final Label scoreLabel = new Label();
 
     @Override
     protected void initInput() {
@@ -36,6 +40,8 @@ public class IICTHoopApp extends GameApplication {
         ArcadeEnvironment environment = new ArcadeEnvironment();
         environment.addToScene();
         shot.aim(environment.getHoop().getRimX(), environment.getHoop().getRimY());
+        Hoop hoop = environment.getHoop();
+        rule = new RimRule(hoop.getRimX(), hoop.getRimY(), hoop.getRimWidth(), hoop.getRimHeight());
         ball = new Basketball();
         FXGL.getGameScene().addGameView(new GameView(ball, 20));
     }
@@ -44,11 +50,14 @@ public class IICTHoopApp extends GameApplication {
     protected void initUI() {
         power.setPrefWidth(180);
         FXGL.addUINode(power, 390, 515);
+        scoreLabel.setStyle("-fx-text-fill: white; -fx-font-size: 22px;");
+        FXGL.addUINode(scoreLabel, 330, 135);
     }
 
     @Override
     protected void onUpdate(double seconds) {
-        shot.update(seconds);
+        if (shot.update(seconds)) score += rule.points(shot.getX(), shot.getLandingY(), Basketball.RADIUS * 0.46);
+        scoreLabel.setText("SCORE  " + score);
         if (ball != null) ball.place(shot.getX(), shot.getY(), shot.getScale());
         power.setProgress(shot.getPower());
     }

@@ -30,12 +30,16 @@ public final class Shot {
         return true;
     }
 
-    public void update(double seconds) {
+    public boolean update(double seconds) {
+        if (!Double.isFinite(seconds) || seconds < 0) return false;
         if (charging) power = Math.min(1, power + seconds / CHARGE_SECONDS);
         if (flying) {
+            double before = time;
             time += seconds / 1.4;
+            if (before < 1 && time >= 1) return true;
             if (time >= 1.35) reset();
         }
+        return false;
     }
 
     public void reset() {
