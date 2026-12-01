@@ -2,11 +2,8 @@ package edu.sust.iict;
 
 import com.almasb.fxgl.app.GameApplication;
 import com.almasb.fxgl.app.GameSettings;
-import com.almasb.fxgl.dsl.FXGL;
-import javafx.scene.text.Font;
-import javafx.scene.text.Text;
 
-// Configures the M01 window and displays an initialization message.
+// Configures the window and installs the static M02 environment.
 public class IICTHoopApp extends GameApplication {
     @Override
     protected void initSettings(GameSettings settings) {
@@ -20,12 +17,11 @@ public class IICTHoopApp extends GameApplication {
         settings.setCloseConfirmation(false);
     }
 
-    // FXGL calls this after preparing the game scene.
+    // FXGL calls this after preparing the game world.
     @Override
-    protected void initUI() {
-        Text initializationMessage = new Text("IICT Hoop initialized successfully");
-        initializationMessage.setFont(Font.font(24));
-        FXGL.addUINode(initializationMessage, 40, 60);
+    protected void initGame() {
+        ArcadeEnvironment environment = new ArcadeEnvironment();
+        environment.addToScene();
     }
     public static void main(String[] args) {
         launch(args);
