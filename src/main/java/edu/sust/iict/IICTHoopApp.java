@@ -7,7 +7,7 @@ import com.almasb.fxgl.dsl.FXGL;
 import javafx.scene.input.KeyCode;
 import javafx.application.Platform;
 
-// Configures the window and installs the static M02 environment.
+// Connects input, models and views through the FXGL lifecycle.
 public class IICTHoopApp extends GameApplication {
     private final Shot shot = new Shot();
     private Basketball ball;
@@ -70,7 +70,11 @@ public class IICTHoopApp extends GameApplication {
     protected void onUpdate(double seconds) {
         session.update(seconds);
         if (session.getState() != GameSession.State.PLAYING) shot.reset();
-        else if (shot.update(seconds)) session.addPoints(rule.points(shot.getX(), shot.getLandingY(), Basketball.RADIUS * 0.46));
+        else if (shot.update(seconds)) {
+            int points = rule.points(shot.getX(), shot.getLandingY(), Basketball.RADIUS * 0.46);
+            session.addPoints(points);
+            if (ui != null) ui.shotResult(points);
+        }
         if (ball != null) ball.place(shot.getX(), shot.getY(), shot.getScale());
         if (ball != null) ball.setVisible(session.getState() == GameSession.State.PLAYING);
         if (ui != null) ui.refresh(session, shot);

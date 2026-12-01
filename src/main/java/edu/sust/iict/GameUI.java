@@ -4,6 +4,8 @@ import java.util.function.IntConsumer;
 import javafx.scene.Group;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressBar;
+import javafx.scene.paint.Color;
+import javafx.scene.shape.Rectangle;
 
 // Creates controls once and switches their visibility between rounds.
 public final class GameUI extends Group {
@@ -11,6 +13,8 @@ public final class GameUI extends Group {
     private final Label time = label(535, 130);
     private final Label hint = label(20, 494);
     private final ProgressBar power = new ProgressBar(0);
+    private final Label feedback = label(414, 325);
+    private final Rectangle target = new Rectangle(500, 515, 14, 16);
     private final RoundPanel menu;
     private final RoundPanel results;
     private GameSession.State shown;
@@ -22,9 +26,16 @@ public final class GameUI extends Group {
         power.setLayoutY(515);
         power.setPrefWidth(180);
         power.setStyle("-fx-accent: #ff842e;");
-        hint.setText("Hold SPACE · release to shoot\nAim for 65% power");
+        hint.setText("Hold SPACE · release to shoot\nAim for 65% power · ESC: menu");
         hint.setStyle("-fx-text-fill: white; -fx-font-size: 13px; -fx-background-color: #101f38; -fx-padding: 5;");
-        getChildren().addAll(score, time, hint, power, menu, results);
+        target.setFill(Color.TRANSPARENT);
+        target.setStroke(Color.web("#8affb5"));
+        target.setMouseTransparent(true);
+        getChildren().addAll(score, time, hint, power, target, feedback, menu, results);
+    }
+
+    public void shotResult(int points) {
+        feedback.setText(points > 0 ? "BASKET +10" : "MISS");
     }
 
     private Label label(double x, double y) {
@@ -44,6 +55,8 @@ public final class GameUI extends Group {
         time.setVisible(playing);
         power.setVisible(playing);
         hint.setVisible(playing);
+        target.setVisible(playing);
+        feedback.setVisible(playing && shot.isFlying() && shot.getTime() >= 1);
         menu.setVisible(session.getState() == GameSession.State.MENU);
         results.setVisible(session.getState() == GameSession.State.RESULTS);
         if (shown != session.getState()) {
