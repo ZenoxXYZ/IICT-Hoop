@@ -6,6 +6,14 @@ public final class Shot {
     private boolean charging;
     private boolean flying;
     private double power;
+    private double time;
+    private double targetX;
+    private double targetY;
+
+    public void aim(double x, double y) {
+        targetX = x;
+        targetY = y;
+    }
 
     public void press() {
         if (!flying && !charging) {
@@ -18,12 +26,35 @@ public final class Shot {
         if (!charging) return false;
         charging = false;
         flying = true;
+        time = 0;
         return true;
     }
 
     public void update(double seconds) {
         if (charging) power = Math.min(1, power + seconds / CHARGE_SECONDS);
+        if (flying) {
+            time += seconds / 1.4;
+            if (time >= 1.35) reset();
+        }
     }
+
+    public void reset() {
+        charging = false;
+        flying = false;
+        power = 0;
+        time = 0;
+    }
+
+    public double getTime() { return time; }
+    public double getX() { return flying ? 480 + (targetX - 480) * Math.min(1, time) : 480; }
+    public double getLandingY() { return targetY + (0.65 - power) * 260; }
+    public double getY() {
+        if (!flying) return 475;
+        double t = Math.min(1, time);
+        return 475 + (getLandingY() - 475) * t - 760 * t * (1 - t)
+                + Math.max(0, time - 1) * 250;
+    }
+    public double getScale() { return flying ? 1 - 0.54 * Math.min(1, time) : 1; }
 
     public double getPower() { return power; }
     public boolean isFlying() { return flying; }

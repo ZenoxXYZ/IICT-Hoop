@@ -11,6 +11,7 @@ import javafx.scene.input.KeyCode;
 public class IICTHoopApp extends GameApplication {
     private final Shot shot = new Shot();
     private final ProgressBar power = new ProgressBar(0);
+    private Basketball ball;
 
     @Override
     protected void initInput() {
@@ -34,7 +35,9 @@ public class IICTHoopApp extends GameApplication {
     protected void initGame() {
         ArcadeEnvironment environment = new ArcadeEnvironment();
         environment.addToScene();
-        FXGL.getGameScene().addGameView(new GameView(new Basketball(), 20));
+        shot.aim(environment.getHoop().getRimX(), environment.getHoop().getRimY());
+        ball = new Basketball();
+        FXGL.getGameScene().addGameView(new GameView(ball, 20));
     }
 
     @Override
@@ -46,6 +49,7 @@ public class IICTHoopApp extends GameApplication {
     @Override
     protected void onUpdate(double seconds) {
         shot.update(seconds);
+        if (ball != null) ball.place(shot.getX(), shot.getY(), shot.getScale());
         power.setProgress(shot.getPower());
     }
     public static void main(String[] args) {
