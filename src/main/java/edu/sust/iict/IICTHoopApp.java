@@ -23,6 +23,7 @@ public class IICTHoopApp extends GameApplication {
         FXGL.onKeyUp(KeyCode.SPACE, () -> {
             if (session.getState() == GameSession.State.PLAYING) shot.release();
         });
+        FXGL.onKeyDown(KeyCode.ESCAPE, this::mainMenu);
     }
     @Override
     protected void initSettings(GameSettings settings) {
@@ -50,7 +51,7 @@ public class IICTHoopApp extends GameApplication {
 
     @Override
     protected void initUI() {
-        ui = new GameUI(this::startRound, this::mainMenu, Platform::exit);
+        ui = new GameUI(this::startRound, () -> startRound(session.getDuration()), this::mainMenu, Platform::exit);
         FXGL.addUINode(ui);
         ui.refresh(session, shot);
     }

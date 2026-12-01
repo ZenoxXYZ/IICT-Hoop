@@ -1,8 +1,9 @@
 package edu.sust.iict;
 
 public final class ResultsPanel extends RoundPanel {
-    public ResultsPanel(Runnable menu, Runnable exit) {
+    public ResultsPanel(Runnable restart, Runnable menu, Runnable exit) {
         super("ROUND COMPLETE");
+        button("Play again", restart);
         button("Main menu", menu);
         button("Exit", exit);
     }

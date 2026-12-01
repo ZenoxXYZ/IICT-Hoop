@@ -15,9 +15,9 @@ public final class GameUI extends Group {
     private final RoundPanel results;
     private GameSession.State shown;
 
-    public GameUI(IntConsumer start, Runnable mainMenu, Runnable exit) {
+    public GameUI(IntConsumer start, Runnable restart, Runnable mainMenu, Runnable exit) {
         menu = new MenuPanel(start, exit);
-        results = new ResultsPanel(mainMenu, exit);
+        results = new ResultsPanel(restart, mainMenu, exit);
         power.setLayoutX(390);
         power.setLayoutY(515);
         power.setPrefWidth(180);
