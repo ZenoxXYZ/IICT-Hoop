@@ -4,9 +4,13 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class GameplayTest {
+    private static final double START_Y = 475.0;
+    private static final double RIM_Y = 240.0;
+    private static final double IDEAL_DISPLACEMENT = START_Y - RIM_Y;
+
     private Shot shot(double power) {
         Shot shot = new Shot();
-        shot.aim(480, 240);
+        shot.aim(480, RIM_Y);
         shot.press();
         shot.update(power * Shot.CHARGE_SECONDS);
         assertTrue(shot.release());
@@ -14,7 +18,22 @@ class GameplayTest {
     }
 
     private BasketRule rule() {
-        return new RimRule(480, 240, 104, 20);
+        return new RimRule(480, RIM_Y, 104, 20);
+    }
+
+    private double maxDisplacementDuringFlight(double power) {
+        Shot s = shot(power);
+        double maxDisp = 0.0;
+        int steps = 140;
+        double dt = 1.4 / steps;
+        for (int i = 0; i < steps; i++) {
+            s.update(dt);
+            if (s.isFlying()) {
+                double disp = Math.max(0.0, START_Y - s.getY());
+                if (disp > maxDisp) maxDisp = disp;
+            }
+        }
+        return maxDisp;
     }
 
     @Test
@@ -23,7 +42,7 @@ class GameplayTest {
             Shot s = shot(hold / Shot.CHARGE_SECONDS);
             assertFalse(s.isDescending());
             assertFalse(s.update(0.7));
-            assertTrue(s.getY() < 240, "Ball must arc above the opening");
+            assertTrue(s.getY() < RIM_Y, "Ball must arc above the opening");
             assertTrue(s.update(0.7));
             assertTrue(s.isDescending());
             assertEquals(s.getLandingY(), s.getY(), 0.00001);
@@ -52,38 +71,55 @@ class GameplayTest {
         assertEquals(1, crossings);
         assertEquals(10, score);
         assertFalse(s.isFlying());
-        assertEquals(475, s.getY());
+        assertEquals(START_Y, s.getY());
         assertEquals(1, s.getScale());
     }
 
     @Test
-    void weakShotsStayShortAndLargerThanIdealShot() {
+    void weakShotsStayShortInFinalAndPeakDisplacementAndScale() {
         Shot ideal = shot(0.65);
         ideal.update(1.4);
+        double idealFinalDisp = START_Y - ideal.getY();
         double idealScaleAtOne = ideal.getScale();
 
-        for (double weakPower : new double[] {0.0, 0.05, 0.20, 0.30}) {
-            Shot weak = shot(weakPower);
-            assertTrue(weak.update(1.4));
-            assertTrue(weak.getScale() > idealScaleAtOne, "Weak shot should shrink less than ideal shot");
-            assertTrue(weak.getY() > 250, "Weak shot should land below rim band");
-            assertEquals(0, rule().points(weak.getX(), weak.getLandingY(), 17.48));
-        }
+        Shot p05 = shot(0.05);
+        assertTrue(p05.update(1.4));
+        double disp05 = START_Y - p05.getY();
+        assertTrue(disp05 <= 0.20 * IDEAL_DISPLACEMENT, "5% power final displacement should be <= 20% of ideal");
+        assertTrue(maxDisplacementDuringFlight(0.05) < idealFinalDisp * 0.65);
+        assertTrue(p05.getScale() > idealScaleAtOne);
+        assertEquals(0, rule().points(p05.getX(), p05.getLandingY(), 17.48));
+
+        Shot p20 = shot(0.20);
+        assertTrue(p20.update(1.4));
+        double disp20 = START_Y - p20.getY();
+        assertTrue(disp20 < 0.50 * IDEAL_DISPLACEMENT, "20% power should be substantially shorter than ideal");
+        assertTrue(p20.getScale() > idealScaleAtOne);
+        assertEquals(0, rule().points(p20.getX(), p20.getLandingY(), 17.48));
+
+        Shot p30 = shot(0.30);
+        assertTrue(p30.update(1.4));
+        double disp30 = START_Y - p30.getY();
+        assertTrue(disp30 < 0.60 * IDEAL_DISPLACEMENT, "30% power displacement should be below 60% of ideal");
+        assertTrue(maxDisplacementDuringFlight(0.30) < idealFinalDisp);
+        assertTrue(p30.getScale() > idealScaleAtOne);
+        assertEquals(0, rule().points(p30.getX(), p30.getLandingY(), 17.48));
     }
 
     @Test
-    void powerIncreasesReachAndShrinkProgressively() {
-        double[] powers = {0.05, 0.25, 0.45, 0.65};
+    void powerIncreasesDisplacementAndShrinkProgressively() {
+        double[] powers = {0.05, 0.20, 0.30, 0.45, 0.65};
+        double prevDisp = -1.0;
         double prevScale = Double.POSITIVE_INFINITY;
-        double prevLandingY = Double.POSITIVE_INFINITY;
 
         for (double p : powers) {
             Shot s = shot(p);
             assertTrue(s.update(1.4));
-            assertTrue(s.getScale() < prevScale);
-            assertTrue(s.getLandingY() < prevLandingY);
+            double disp = START_Y - s.getY();
+            assertTrue(disp > prevDisp, "Higher power should increase forward displacement");
+            assertTrue(s.getScale() < prevScale, "Higher power should shrink ball more");
+            prevDisp = disp;
             prevScale = s.getScale();
-            prevLandingY = s.getLandingY();
         }
     }
 
@@ -113,7 +149,7 @@ class GameplayTest {
     void largeFrameStillEmitsOneCrossingBeforeReset() {
         Shot s = shot(0.65);
         assertTrue(s.update(10));
-        assertEquals(240, s.getLandingY(), 0.00001);
+        assertEquals(RIM_Y, s.getLandingY(), 0.00001);
         assertFalse(s.update(0.01));
         assertFalse(s.isFlying());
     }

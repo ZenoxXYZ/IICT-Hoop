@@ -12,6 +12,9 @@ public final class Shot {
     private static final double ARC_HEIGHT = 760;
     private static final double POST_DROP = 250;
     private static final double MAX_SCALE_DROP = 0.54;
+    private static final double SHORT_SHOT_WEIGHT = 0.55;
+    private static final double BLEND_START_POWER = 0.10;
+    private static final double BLEND_FULL_POWER = 0.52;
 
     private boolean charging;
     private boolean flying;
@@ -65,8 +68,15 @@ public final class Shot {
 
     private double reachFactor() {
         double p = clampedPower();
-        double scaled = MIN_REACH + ((1.0 - MIN_REACH) / IDEAL_POWER) * p;
-        return Math.min(MAX_REACH, Math.max(MIN_REACH, scaled));
+        double raw = MIN_REACH + ((1.0 - MIN_REACH) / IDEAL_POWER) * p;
+        return Math.min(MAX_REACH, Math.max(MIN_REACH, raw));
+    }
+
+    private double landingBlend() {
+        double p = clampedPower();
+        double linear = (p - BLEND_START_POWER) / (BLEND_FULL_POWER - BLEND_START_POWER);
+        double clamped = Math.min(1, Math.max(0, linear));
+        return clamped * clamped;
     }
 
     public double getTime() { return time; }
@@ -78,7 +88,12 @@ public final class Shot {
     }
 
     public double getLandingY() {
-        return targetY + (IDEAL_POWER - clampedPower()) * POWER_ERROR;
+        double p = clampedPower();
+        double reach = reachFactor();
+        double shortY = START_Y - (START_Y - targetY) * reach * SHORT_SHOT_WEIGHT;
+        double idealBandY = targetY + (IDEAL_POWER - p) * POWER_ERROR;
+        double blend = landingBlend();
+        return shortY * (1 - blend) + idealBandY * blend;
     }
 
     public boolean isDescending() {
