@@ -4,6 +4,15 @@ package edu.sust.iict;
 public final class Shot {
     public static final double CHARGE_SECONDS = 1.4;
     public static final double POWER_ERROR = 90;
+    private static final double START_X = 480;
+    private static final double START_Y = 475;
+    private static final double IDEAL_POWER = 0.65;
+    private static final double MIN_REACH = 0.15;
+    private static final double MAX_REACH = 1.15;
+    private static final double ARC_HEIGHT = 760;
+    private static final double POST_DROP = 250;
+    private static final double MAX_SCALE_DROP = 0.54;
+
     private boolean charging;
     private boolean flying;
     private double power;
@@ -50,19 +59,54 @@ public final class Shot {
         time = 0;
     }
 
+    private double clampedPower() {
+        return Math.min(1, Math.max(0, power));
+    }
+
+    // Maps 0.65 power to 1.0 reach while keeping weak shots short and full power slightly long.
+    private double reachFactor() {
+        double p = clampedPower();
+        double raw = MIN_REACH + ((1.0 - MIN_REACH) / IDEAL_POWER) * p;
+        return Math.min(MAX_REACH, Math.max(MIN_REACH, raw));
+    }
+
     public double getTime() { return time; }
-    public double getX() { return flying ? 480 + (targetX - 480) * Math.min(1, time) : 480; }
-    public double getLandingY() { return targetY + (0.65 - power) * POWER_ERROR; }
-    public boolean isDescending() {
-        return flying && (time >= 1 || getLandingY() - 475 - 760 + 1520 * time >= 0);
-    }
-    public double getY() {
-        if (!flying) return 475;
+
+    public double getX() {
+        if (!flying) return START_X;
         double t = Math.min(1, time);
-        return 475 + (getLandingY() - 475) * t - 760 * t * (1 - t)
-                + Math.max(0, time - 1) * 250;
+        return START_X + (targetX - START_X) * reachFactor() * t;
     }
-    public double getScale() { return flying ? 1 - 0.54 * Math.min(1, time) : 1; }
+
+    public double getLandingY() {
+        double p = clampedPower();
+        double reach = reachFactor();
+        double baseY = START_Y + (targetY - START_Y) * reach;
+        return baseY + (IDEAL_POWER - p) * POWER_ERROR;
+    }
+
+    public boolean isDescending() {
+        if (!flying) return false;
+        if (time >= 1) return true;
+        double reach = reachFactor();
+        double landingY = getLandingY();
+        return (landingY - START_Y) - ARC_HEIGHT * reach * (1 - 2 * time) >= 0;
+    }
+
+    public double getY() {
+        if (!flying) return START_Y;
+        double t = Math.min(1, time);
+        double reach = reachFactor();
+        return START_Y + (getLandingY() - START_Y) * t
+                - ARC_HEIGHT * reach * t * (1 - t)
+                + Math.max(0, time - 1) * POST_DROP * reach;
+    }
+
+    public double getScale() {
+        if (!flying) return 1;
+        double t = Math.min(1, time);
+        return 1 - MAX_SCALE_DROP * reachFactor() * t;
+    }
 
     public double getPower() { return power; }
     public boolean isFlying() { return flying; }
