@@ -7,7 +7,7 @@ public final class Shot {
     private static final double START_X = 480;
     private static final double START_Y = 475;
     private static final double IDEAL_POWER = 0.65;
-    private static final double MIN_REACH = 0.15;
+    private static final double MIN_REACH = 0.18;
     private static final double MAX_REACH = 1.15;
     private static final double ARC_HEIGHT = 760;
     private static final double POST_DROP = 250;
@@ -63,11 +63,10 @@ public final class Shot {
         return Math.min(1, Math.max(0, power));
     }
 
-    // Maps 0.65 power to 1.0 reach while keeping weak shots short and full power slightly long.
     private double reachFactor() {
         double p = clampedPower();
-        double raw = MIN_REACH + ((1.0 - MIN_REACH) / IDEAL_POWER) * p;
-        return Math.min(MAX_REACH, Math.max(MIN_REACH, raw));
+        double scaled = MIN_REACH + ((1.0 - MIN_REACH) / IDEAL_POWER) * p;
+        return Math.min(MAX_REACH, Math.max(MIN_REACH, scaled));
     }
 
     public double getTime() { return time; }
@@ -79,18 +78,14 @@ public final class Shot {
     }
 
     public double getLandingY() {
-        double p = clampedPower();
-        double reach = reachFactor();
-        double baseY = START_Y + (targetY - START_Y) * reach;
-        return baseY + (IDEAL_POWER - p) * POWER_ERROR;
+        return targetY + (IDEAL_POWER - clampedPower()) * POWER_ERROR;
     }
 
     public boolean isDescending() {
         if (!flying) return false;
         if (time >= 1) return true;
         double reach = reachFactor();
-        double landingY = getLandingY();
-        return (landingY - START_Y) - ARC_HEIGHT * reach * (1 - 2 * time) >= 0;
+        return (getLandingY() - START_Y) - ARC_HEIGHT * reach * (1 - 2 * time) >= 0;
     }
 
     public double getY() {
