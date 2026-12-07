@@ -7,8 +7,8 @@ public final class Shot {
     private static final double START_X = 480;
     private static final double START_Y = 475;
     private static final double IDEAL_POWER = 0.65;
-    private static final double MIN_REACH = 0.18;
-    private static final double MAX_REACH = 1.15;
+        private static final double MIN_REACH = 0.18;
+        private static final double MAX_REACH = 1.15;
     private static final double ARC_HEIGHT = 760;
     private static final double POST_DROP = 250;
     private static final double MAX_SCALE_DROP = 0.54;
