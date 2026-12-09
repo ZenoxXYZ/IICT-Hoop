@@ -11,9 +11,9 @@ public final class GameSession {
     public void start(int seconds) {
         if (seconds != 30 && seconds != 60 && seconds != 90 && seconds != 120)
             throw new IllegalArgumentException("Choose 30, 60, 90 or 120 seconds");
-        duration = seconds;
-        remaining = seconds;
-        score = 0;
+        duration = seconds;  // round complete er por duration showing
+        remaining = seconds; // playing state er duration 
+        score = 0; // playing state er initial score
         state = State.PLAYING;
     }
 
@@ -23,7 +23,7 @@ public final class GameSession {
         if (remaining == 0) state = State.RESULTS;
     }
 
-    public void addPoints(int points) {
+    public void addPoints(int points) { // points indicates koto point kore add hbe
         if (state == State.PLAYING && points > 0) score += points;
     }
 

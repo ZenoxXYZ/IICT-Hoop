@@ -38,9 +38,9 @@ public class IICTHoopApp extends GameApplication {
         settings.setVersion("");
         settings.setWidth(960);
         settings.setHeight(540);
-        settings.setMainMenuEnabled(false);
-        settings.setGameMenuEnabled(false);
-        settings.setCloseConfirmation(false);
+        settings.setMainMenuEnabled(true);
+        settings.setGameMenuEnabled(true);
+        settings.setCloseConfirmation(true);
     }
 
     // FXGL calls this after preparing the game world.

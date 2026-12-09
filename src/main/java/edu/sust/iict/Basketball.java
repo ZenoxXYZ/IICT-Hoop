@@ -9,7 +9,7 @@ import javafx.scene.shape.Line;
 
 // A single reusable ball view; its center is the group's local origin.
 public final class Basketball extends Group {
-    public static final double RADIUS = 38;
+    public static final double RADIUS = 38; // ball er radius
 
     public Basketball() {
         Circle body = new Circle(RADIUS);
@@ -30,7 +30,7 @@ public final class Basketball extends Group {
     public void place(double x, double y, double scale) {
         setTranslateX(x);
         setTranslateY(y);
-        setScaleX(scale);
+        setScaleX(scale); // scale mainly ball er size depend kore
         setScaleY(scale);
     }
 }

@@ -25,7 +25,7 @@ public abstract class RoundPanel extends VBox {
     protected void button(String text, Runnable action) {
         Button button = new Button(text);
         button.setPrefWidth(240);
-        button.setFocusTraversable(false);
+        button.setFocusTraversable(true);
         button.setOnAction(event -> action.run());
         getChildren().add(button);
     }

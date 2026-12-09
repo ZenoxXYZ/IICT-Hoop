@@ -13,7 +13,7 @@ import javafx.scene.shape.StrokeLineCap;
 
 // Keeps fixed hoop geometry separate from the background and future ball.
 public final class Hoop {
-    private static final double RIM_X = 480;
+    private static final double RIM_X = 480; // mainly bascket er position and ball ta exactly jedike porbe finally
     private static final double RIM_Y = 240;
     private static final double RIM_WIDTH = 104;
     private static final double RIM_HEIGHT = 20;
